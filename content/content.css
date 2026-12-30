@@ -1,0 +1,287 @@
+/* Gemini Instant Delete - Sidebar inline delete button, bulk select & toast */
+
+.gid-row {
+  position: relative !important;
+}
+
+/* Single-row instant delete trash button */
+.gid-row .gid-delete-btn {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--gem-sys-color--on-surface-variant, #9aa0a6);
+  opacity: 0.62;
+  cursor: pointer;
+  transition: opacity 0.14s ease, color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gid-row .gid-delete-btn:hover {
+  opacity: 1;
+  color: #f28b82;
+  background-color: rgba(242, 139, 130, 0.16);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gid-row .gid-delete-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.gid-row .gid-delete-btn:focus-visible {
+  opacity: 1;
+  outline: 2px solid #f28b82;
+  outline-offset: 1px;
+}
+
+.gid-row .gid-delete-btn svg {
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  display: block;
+}
+
+/* Give conversation title room so text never collides with the trash icon + ⋮ menu */
+body:not(.gid-disabled) .gid-row .conversation-title,
+body:not(.gid-disabled) .gid-row [data-test-id="conversation-title"],
+body:not(.gid-disabled) .gid-row > a {
+  padding-right: 68px !important;
+  box-sizing: border-box;
+}
+
+/* Bulk selection checkbox (shown only when bulk select mode is on) */
+.gid-row .gid-select-checkbox {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 5px;
+  border: 1.5px solid #9aa0a6;
+  background-color: transparent;
+  color: #131314;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.gid-row .gid-select-checkbox:hover {
+  border-color: #e3e3e3;
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.gid-row .gid-select-checkbox svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  display: block;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+body.gid-bulk-mode:not(.gid-disabled) .gid-row .gid-select-checkbox {
+  display: inline-flex;
+}
+
+body.gid-bulk-mode:not(.gid-disabled) .gid-row {
+  cursor: pointer;
+}
+
+body.gid-bulk-mode:not(.gid-disabled) .gid-row .conversation-title,
+body.gid-bulk-mode:not(.gid-disabled) .gid-row [data-test-id="conversation-title"],
+body.gid-bulk-mode:not(.gid-disabled) .gid-row > a {
+  padding-left: 34px !important;
+}
+
+.gid-row.gid-selected {
+  background-color: rgba(242, 139, 130, 0.14) !important;
+  border-radius: 10px;
+}
+
+.gid-row.gid-selected .gid-select-checkbox,
+.gid-row .gid-select-checkbox[aria-checked="true"] {
+  background-color: #f28b82;
+  border-color: #f28b82;
+}
+
+.gid-row.gid-selected .gid-select-checkbox svg,
+.gid-row .gid-select-checkbox[aria-checked="true"] svg {
+  opacity: 1;
+}
+
+.gid-row:not(.gid-selected) .gid-select-checkbox[aria-checked="false"] {
+  background-color: transparent;
+  border-color: #9aa0a6;
+}
+
+.gid-row:not(.gid-selected) .gid-select-checkbox[aria-checked="false"] svg {
+  opacity: 0;
+}
+
+/* Disabled state from popup toggle */
+body.gid-disabled .gid-delete-btn,
+body.gid-disabled .gid-select-checkbox,
+body.gid-disabled .gid-bulk-bar {
+  display: none !important;
+}
+
+/* Deleting spinner state */
+.gid-row .gid-delete-btn.gid-deleting {
+  opacity: 1;
+  color: #f28b82;
+  pointer-events: none;
+}
+
+.gid-row .gid-delete-btn.gid-deleting svg {
+  animation: gid-spin 0.7s linear infinite;
+}
+
+@keyframes gid-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hide Gemini's native menu/dialog flash during instant delete automation */
+body.gid-stealth-menu .cdk-overlay-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Floating bulk delete toolbar */
+.gid-bulk-bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483640;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 9999px;
+  background: rgba(30, 31, 32, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  color: #e3e3e3;
+  font-family: "Google Sans", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  user-select: none;
+}
+
+.gid-bulk-bar [hidden] {
+  display: none !important;
+}
+
+.gid-bulk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f28b82;
+  flex-shrink: 0;
+}
+
+.gid-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: #e3e3e3;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.gid-bar-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gid-bar-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gid-bar-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.gid-bar-btn.gid-bar-danger {
+  background: #d93025;
+  color: #ffffff;
+}
+
+.gid-bar-btn.gid-bar-danger:hover:not(:disabled) {
+  background: #ea4335;
+}
+
+.gid-bar-btn.gid-bar-stop {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e3e3e3;
+}
+
+.gid-bar-btn.gid-bar-active {
+  background: rgba(242, 139, 130, 0.18);
+  color: #f28b82;
+}
+
+.gid-bar-status {
+  padding: 0 8px;
+  color: #e3e3e3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Toast feedback */
+.gid-toast {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 2147483647;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #202124;
+  color: #e8eaed;
+  border: 1px solid rgba(242, 139, 130, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.gid-toast.gid-toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

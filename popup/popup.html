@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gemini Instant Delete</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <img class="logo" src="../icons/icon-48.png" alt="Gemini Instant Delete icon" width="28" height="28" />
+        <div class="title-group">
+          <h1>Gemini Instant Delete</h1>
+          <span id="status-badge" class="status-badge">Active</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <label class="toggle-row" for="enabled-toggle">
+          <div class="toggle-text">
+            <span class="label">Show delete icons</span>
+            <span class="sublabel">Always visible next to ⋮ in sidebar</span>
+          </div>
+          <span class="switch">
+            <input id="enabled-toggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="card stats-card">
+        <div class="stat">
+          <span class="stat-label">Chats deleted</span>
+          <span id="deleted-count" class="stat-value">0</span>
+        </div>
+        <button id="reset-btn" class="reset-btn" type="button" title="Reset counter">
+          Reset
+        </button>
+      </section>
+
+      <p class="hint">
+        Click the trash icon on any chat for instant delete, or use the bottom <strong>Bulk Delete</strong> bar to select and delete multiple chats.
+      </p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
