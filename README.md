@@ -1,6 +1,11 @@
 # Gemini Instant Delete
 
 A lightweight Chrome extension that lets you delete chats from the Gemini sidebar immediately—either one by one or in bulk.
+<img width="309" height="126" alt="image" src="https://github.com/user-attachments/assets/bad641a2-187e-40f5-906c-1d3d456eb576" />
+
+<img width="350" height="342" alt="image" src="https://github.com/user-attachments/assets/782ce3f3-72c7-49f0-80f5-577f18f2e19a" />
+
+
 
 ## Features
 
